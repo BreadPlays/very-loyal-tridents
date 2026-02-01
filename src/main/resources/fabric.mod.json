@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "veryloyaltridents",
+	"version": "${version}",
+	"name": "Very Loyal Tridents",
+	"description": "Makes tridents return to their original slot when picked up",
+	"authors": [
+		"Winter_Arne",
+		"Nopeable"
+	],
+  "contact": {
+    "homepage": "https://thatoneaiguy.github.io/aconite",
+    "discord": "https://discord.gg/DGTDSNfZWC"
+  },
+	"license": "All Rights Reserved",
+	"icon": "assets/veryloyaltridents/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"warne.veryloyaltridents.VeryLoyalTridents"
+		]
+	},
+	"mixins": [
+		"veryloyaltridents.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.10",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
