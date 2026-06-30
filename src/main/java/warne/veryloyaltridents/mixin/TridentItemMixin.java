@@ -32,17 +32,17 @@ public abstract class TridentItemMixin extends Item implements Vanishable {
     }
 
     @Inject(method = "onStoppedUsing", at = @At(value = "HEAD"))
-    private void enchantify$getStack(ItemStack stack, World world, LivingEntity user, int remainingUseTicks, CallbackInfo ci) {
+    private void veryloyaltridents$getStack(ItemStack stack, World world, LivingEntity user, int remainingUseTicks, CallbackInfo ci) {
         this.stack = stack;
     }
 
     @Inject(method = "onStoppedUsing", at = @At(value = "HEAD"))
-    private void enchantify$getUser(ItemStack stack, World world, LivingEntity user, int remainingUseTicks, CallbackInfo ci) {
+    private void veryloyaltridents$getUser(ItemStack stack, World world, LivingEntity user, int remainingUseTicks, CallbackInfo ci) {
         this.user = user;
     }
 
     @ModifyArg(method = "onStoppedUsing", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z"))
-    public Entity enchantify$setThrownSlot(Entity entity) {
+    public Entity veryloyaltridents$setThrownSlot(Entity entity) {
         if (entity instanceof TridentEntity tridentEntity) {
             TridentEntityInterface tridentEntityInterface = (TridentEntityInterface) tridentEntity;
             if (user != null && user instanceof PlayerEntity player) {
