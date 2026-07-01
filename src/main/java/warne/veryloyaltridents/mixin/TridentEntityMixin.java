@@ -9,6 +9,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.entity.projectile.TridentEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.TridentItem;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import warne.veryloyaltridents.entity.ItemEntityInterface;
 import warne.veryloyaltridents.entity.TridentEntityInterface;
 
 @Mixin(TridentEntity.class)
@@ -99,7 +101,12 @@ public abstract class TridentEntityMixin extends PersistentProjectileEntity impl
             return null;
         }
         else {
-            return this.dropStack(this.asItemStack(), v);
+            ItemEntity itemEntity = instance.dropStack(itemStack, v);
+            if (itemStack.getItem() instanceof TridentItem && itemEntity != null) {
+                ItemEntityInterface itemEntityInterface = (ItemEntityInterface) itemEntity;
+                itemEntityInterface.veryloyaltridents$setDroppedSlot(this.veryloyaltridents$getThrownSlot());
+            }
+            return itemEntity;
         }
     }
 
