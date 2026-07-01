@@ -1,0 +1,3 @@
+accessWidener v1 named
+accessible method net/minecraft/entity/player/PlayerInventory addStack (Lnet/minecraft/item/ItemStack;)I
+accessible method net/minecraft/entity/player/PlayerInventory addStack (ILnet/minecraft/item/ItemStack;)I

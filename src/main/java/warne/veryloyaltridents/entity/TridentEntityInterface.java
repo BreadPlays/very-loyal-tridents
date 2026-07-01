@@ -2,11 +2,11 @@ package warne.veryloyaltridents.entity;
 
 public interface TridentEntityInterface {
 
-    public int getThrownSlot();
+    int veryloyaltridents$getThrownSlot();
 
-    public void setThrownSlot(int slot);
+    void veryloyaltridents$setThrownSlot(int slot);
 
-    public boolean hasOwnerDied();
+    boolean veryloyaltridents$hasOwnerDied();
 
-    public void setHasOwnerDied(boolean hasOwnerDied);
+    void veryloyaltridents$setHasOwnerDied(boolean hasOwnerDied);
 }

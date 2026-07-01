@@ -3,6 +3,9 @@
   "package": "warne.veryloyaltridents.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "ItemEntityMixin",
+    "PlayerInventoryMixin",
+    "TridentEntityAccessor",
     "TridentEntityMixin",
     "TridentItemMixin"
   ],
