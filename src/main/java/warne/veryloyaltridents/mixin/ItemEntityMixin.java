@@ -49,10 +49,6 @@ public abstract class ItemEntityMixin extends Entity implements ItemEntityInterf
             if (instance.getStack(this.veryloyaltridents$getDroppedSlot()).isEmpty()) {
                 return inventoryUtil.insertStackToCombined(instance, this.veryloyaltridents$getDroppedSlot(), stack);
             }
-            else if (!instance.getStack(this.veryloyaltridents$getDroppedSlot()).isEmpty()) {
-                instance.insertStack(this.veryloyaltridents$getDroppedSlot(), stack);
-                return true;
-            }
         }
         return instance.insertStack(stack);
     }
