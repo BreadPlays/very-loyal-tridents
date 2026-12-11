@@ -1,5 +1,7 @@
 package warne.veryloyaltridents.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.data.DataTracker;
@@ -27,6 +29,7 @@ public abstract class TridentEntityMixin extends PersistentProjectileEntity impl
 
     @Unique
     private static final TrackedData<Integer> THROWN_SLOT = DataTracker.registerData(TridentEntity.class, TrackedDataHandlerRegistry.INTEGER);
+    @Unique
     private static final TrackedData<Boolean> HAS_OWNER_DIED = DataTracker.registerData(TridentEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
     protected TridentEntityMixin(EntityType<? extends PersistentProjectileEntity> entityType, World world) {
@@ -65,8 +68,7 @@ public abstract class TridentEntityMixin extends PersistentProjectileEntity impl
             if (player.getInventory().getStack(this.veryloyaltridents$getThrownSlot()).isEmpty() && player == this.getOwner()) {
                 player.getInventory().setStack(this.veryloyaltridents$getThrownSlot(), this.asItemStack());
                 cir.setReturnValue(true);
-            } else if (!player.getInventory().getStack(this.veryloyaltridents$getThrownSlot()).isEmpty() && player == this.getOwner()) {
-                player.getInventory().insertStack(this.asItemStack());
+            } else if (!player.getInventory().getStack(this.veryloyaltridents$getThrownSlot()).isEmpty() && player == this.getOwner() && player.getInventory().insertStack(this.asItemStack())) {
                 cir.setReturnValue(true);
             } else {
                 cir.setReturnValue(false);
@@ -78,8 +80,7 @@ public abstract class TridentEntityMixin extends PersistentProjectileEntity impl
                 if (player.getInventory().getStack(this.veryloyaltridents$getThrownSlot()).isEmpty() && player == this.getOwner()) {
                     player.getInventory().setStack(this.veryloyaltridents$getThrownSlot(), this.asItemStack());
                     cir.setReturnValue(true);
-                } else if (!player.getInventory().getStack(this.veryloyaltridents$getThrownSlot()).isEmpty() && player == this.getOwner()) {
-                    player.getInventory().insertStack(this.asItemStack());
+                } else if (!player.getInventory().getStack(this.veryloyaltridents$getThrownSlot()).isEmpty() && player == this.getOwner() && player.getInventory().insertStack(this.asItemStack())) {
                     cir.setReturnValue(true);
                 } else {
                     cir.setReturnValue(false);
@@ -89,8 +90,8 @@ public abstract class TridentEntityMixin extends PersistentProjectileEntity impl
         cir.cancel();
     }
 
-    @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/projectile/TridentEntity;dropStack(Lnet/minecraft/item/ItemStack;F)Lnet/minecraft/entity/ItemEntity;"))
-    private ItemEntity veryloyaltridents$doNotDropStack(TridentEntity instance, ItemStack itemStack, float v) {
+    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/projectile/TridentEntity;dropStack(Lnet/minecraft/item/ItemStack;F)Lnet/minecraft/entity/ItemEntity;"))
+    private ItemEntity veryloyaltridents$doNotDropStack(TridentEntity instance, ItemStack stack, float v, Operation<ItemEntity> original) {
         if (instance.getWorld().getGameRules().getBoolean(GameRules.KEEP_INVENTORY)) {
             if (!this.veryloyaltridents$hasOwnerDied()) {
                 this.setVelocity(this.getVelocity().multiply(-0.01, -0.1, -0.01));
@@ -101,8 +102,8 @@ public abstract class TridentEntityMixin extends PersistentProjectileEntity impl
             return null;
         }
         else {
-            ItemEntity itemEntity = instance.dropStack(itemStack, v);
-            if (itemStack.getItem() instanceof TridentItem && itemEntity != null) {
+            ItemEntity itemEntity = instance.dropStack(stack, v);
+            if (stack.getItem() instanceof TridentItem && itemEntity != null) {
                 ItemEntityInterface itemEntityInterface = (ItemEntityInterface) itemEntity;
                 itemEntityInterface.veryloyaltridents$setDroppedSlot(this.veryloyaltridents$getThrownSlot());
             }
@@ -110,10 +111,10 @@ public abstract class TridentEntityMixin extends PersistentProjectileEntity impl
         }
     }
 
-    @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/projectile/TridentEntity;discard()V"))
-    private void veryloyaltridents$fallInsteadOfDiscard(TridentEntity instance) {
+    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/projectile/TridentEntity;discard()V"))
+    private void veryloyaltridents$fallInsteadOfDiscard(TridentEntity instance, Operation<Void> original) {
         if (!instance.getWorld().getGameRules().getBoolean(GameRules.KEEP_INVENTORY)) {
-            instance.discard();
+            original.call(instance);
         }
     }
 }

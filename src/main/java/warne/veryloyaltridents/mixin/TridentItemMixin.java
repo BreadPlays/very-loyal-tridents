@@ -1,5 +1,7 @@
 package warne.veryloyaltridents.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -26,8 +28,8 @@ public abstract class TridentItemMixin extends Item implements Vanishable {
         super(settings);
     }
 
-    @Redirect(method = "onStoppedUsing", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z"))
-    public boolean veryloyaltridents$setThrownSlot(World instance, Entity entity) {
+    @WrapOperation(method = "onStoppedUsing", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z"))
+    public boolean veryloyaltridents$setThrownSlot(World instance, Entity entity, Operation<Boolean> original) {
         if (entity instanceof TridentEntity tridentEntity) {
             TridentEntityInterface tridentEntityInterface = (TridentEntityInterface) tridentEntity;
             TridentEntityAccessor tridentEntityAccessor = (TridentEntityAccessor) tridentEntity;
@@ -36,6 +38,6 @@ public abstract class TridentItemMixin extends Item implements Vanishable {
                 tridentEntityInterface.veryloyaltridents$setThrownSlot(inventoryUtil.getSlotWithStackFromCombinedInventory(tridentEntityAccessor.veryloyaltridents$asItemStack()));
             }
         }
-        return instance.spawnEntity(entity);
+        return original.call(instance, entity);
     }
 }
